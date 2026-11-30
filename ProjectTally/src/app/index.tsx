@@ -1,9 +1,7 @@
-import { useFonts } from "expo-font";
 import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function Index() {
-
   // const [fontsLoaded] = useFonts({
   //   Bitcount: require("../../fonts/static/BitcountPropSingle-Regular.ttf"),
   // });
@@ -14,8 +12,17 @@ export default function Index() {
 
   return (
     <View style={styles.container}>
-      <Pressable style={styles.button} onPress={() => router.replace('/cardCounter')}>
+      <Pressable
+        style={styles.button}
+        onPress={() => router.replace("/cardCounter")}
+      >
         <Text style={styles.text}>Counter</Text>
+      </Pressable>
+      <Pressable
+        style={styles.button}
+        onPress={() => router.replace("/Sign-up")}
+      >
+        <Text style={styles.text}>Sign-up</Text>
       </Pressable>
     </View>
   );
