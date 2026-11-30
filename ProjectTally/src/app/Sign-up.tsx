@@ -1,4 +1,4 @@
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import {
@@ -10,7 +10,7 @@ export default function SignUp() {
   const {
     control,
     formState: { errors },
-  } = useForm<AuthenticationFormInput, any, AuthenticationForm>({
+  } = useForm<AuthenticationFormInput, AuthenticationForm>({
     defaultValues: {
       userName: "",
       passWord: "",
@@ -20,7 +20,9 @@ export default function SignUp() {
   return (
     <SafeAreaView>
       <View>
-        
+        <Controller>
+          
+        </Controller>
       </View>
     </SafeAreaView>
   );
