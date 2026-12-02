@@ -33,5 +33,6 @@ const styles = StyleSheet.create({
     fontFamily: "BigShoulders",
     fontSize: 50,
     fontWeight: "bold",
+    color: "#E4D71B",
   },
 });

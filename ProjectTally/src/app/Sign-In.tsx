@@ -1,11 +1,26 @@
 import Header from "@/components/Header";
-import { SafeAreaView, StyleSheet } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 export default function SignIn() {
   return (
-    <SafeAreaView>
+    <View>
       <Header pageTitle="Sign-In" />
-    </SafeAreaView>
+      <View style={styles.container}>
+        <Pressable>
+          <Text>Log In</Text>
+        </Pressable>
+      </View>
+      <View style={styles.container}>
+        <Pressable>
+          <Text>Sign Up</Text>
+        </Pressable>
+      </View>
+    </View>
   );
 }
 
-const styles = StyleSheet.create({});
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    alignItems: "center",
+  },
+});
