@@ -106,9 +106,9 @@ export default function SignUp() {
                 />
               )}
             />
-            {errors.firstName && (
+            {errors.lastName && (
               <Text style={{ color: "red", marginLeft: "10%" }}>
-                {errors.firstName?.message}
+                {errors.lastName.message}
               </Text>
             )}
           </View>
@@ -125,9 +125,9 @@ export default function SignUp() {
                 />
               )}
             />
-            {errors.firstName && (
+            {errors.userName && (
               <Text style={{ color: "red", marginLeft: "10%" }}>
-                {errors.lastName?.message}
+                {errors.userName.message}
               </Text>
             )}
           </View>
@@ -144,7 +144,7 @@ export default function SignUp() {
                 />
               )}
             />
-            {errors.firstName && (
+            {errors.passWord && (
               <Text style={{ color: "red", marginLeft: "10%" }}>
                 {errors.userName?.message}
               </Text>
@@ -163,9 +163,9 @@ export default function SignUp() {
                 />
               )}
             />
-            {errors.firstName && (
+            {errors.phoneNumber && (
               <Text style={{ color: "red", marginLeft: "10%" }}>
-                {errors.passWord?.message}
+                {errors.phoneNumber.message}
               </Text>
             )}
           </View>
@@ -182,9 +182,9 @@ export default function SignUp() {
                 />
               )}
             />
-            {errors.firstName && (
+            {errors.email && (
               <Text style={{ color: "red", marginLeft: "10%" }}>
-                {errors.phoneNumber?.message}
+                {errors.email.message}
               </Text>
             )}
           </View>
@@ -201,9 +201,9 @@ export default function SignUp() {
                 />
               )}
             />
-            {errors.firstName && (
+            {errors.dateOfBirth && (
               <Text style={{ color: "red", marginLeft: "10%" }}>
-                {errors.email?.message}
+                {errors.dateOfBirth.message}
               </Text>
             )}
           </View>
@@ -257,7 +257,11 @@ export default function SignUp() {
             <Text style={styles.footertext}>Terms & Conditions</Text>
           </View>
         </View>
-        <Pressable onPress={() => void handleSubmit(onSubmit)}>
+        <Pressable
+          onPress={() => {
+            void handleSubmit(onSubmit)();
+          }}
+        >
           <View style={styles.button}>
             <Text style={styles.buttontext}>Sign-Up</Text>
           </View>
