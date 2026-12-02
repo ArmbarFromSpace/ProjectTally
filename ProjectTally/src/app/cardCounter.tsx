@@ -5,7 +5,7 @@ import Footer from "../../components/Footer";
 import Header from "../../components/Header";
  
 export default function cardCounter() {
-const [count, setCount] = useState(0); 
+  const [count, setCount] = useState(0);
 
     return (
         <SafeAreaView style={styles.screen}>

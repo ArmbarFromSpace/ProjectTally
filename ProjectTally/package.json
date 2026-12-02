@@ -3,8 +3,13 @@
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
-    "@expo/ui": "~58.0.29",
-    "expo": "~58.0.26",
+    "@expo-google-fonts/big-shoulders": "^0.4.1",
+    "@expo-google-fonts/bitcount-prop-single": "^0.4.1",
+    "@expo/ui": "~58.0.30",
+    "@hookform/resolvers": "^7.0.10",
+    "@react-native-community/datetimepicker": "9.2.1",
+    "expo": "~58.1.0",
+    "expo-checkbox": "~58.0.2",
     "expo-constants": "~58.0.16",
     "expo-device": "~58.0.5",
     "expo-font": "~58.0.12",
@@ -27,6 +32,7 @@
     "react-native-screens": "~4.30.1",
     "react-native-web": "~0.21.4",
     "react-native-worklets": "0.13.0",
+    "undefined": "@hookform/resolvers/zod",
     "zod": "^4.6.7"
   },
   "devDependencies": {
