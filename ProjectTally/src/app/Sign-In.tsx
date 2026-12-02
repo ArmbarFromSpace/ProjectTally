@@ -1,16 +1,11 @@
-import { StyleSheet, Text, View } from "react-native";
-
+import Header from "@/components/Header";
+import { SafeAreaView, StyleSheet } from "react-native";
 export default function SignIn() {
   return (
-    <View>
-      <Text style={styles.sampleText}>test</Text>
-    </View>
+    <SafeAreaView>
+      <Header pageTitle="Sign-In" />
+    </SafeAreaView>
   );
 }
 
-const styles = StyleSheet.create({
-  sampleText: {
-    fontSize: 50,
-    color: "white",
-  },
-});
+const styles = StyleSheet.create({});

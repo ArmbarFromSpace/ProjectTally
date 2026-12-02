@@ -1,4 +1,4 @@
-import { Image, Text, View } from "react-native";
+import { Image, StyleSheet, Text, View } from "react-native";
 
 type Props = {
   // Props for the Header component
@@ -19,7 +19,7 @@ export default function Header({ pageTitle }: Props) {
         <Image source={require("@/assets/HeaderImages/Cards.png")} />
       </View>
       <View>
-        <Text style={{ fontSize: 20, fontWeight: "bold" }}>{pageTitle}</Text>
+        <Text style={styles.headertext}>{pageTitle}</Text>
       </View>
       <View>
         <Image source={require("@/assets/HeaderImages/Chips.png")} />
@@ -27,3 +27,11 @@ export default function Header({ pageTitle }: Props) {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  headertext: {
+    fontFamily: "BigShoulders",
+    fontSize: 50,
+    fontWeight: "bold",
+  },
+});

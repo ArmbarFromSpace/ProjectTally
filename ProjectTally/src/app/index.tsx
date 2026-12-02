@@ -2,11 +2,6 @@ import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function Index() {
-  // const [fontsLoaded] = useFonts({
-  //   Bitcount: require("../../fonts/static/BitcountPropSingle-Regular.ttf"),
-  // });
-
-  // if (!fontsLoaded) return null;
 
   const router = useRouter();
 

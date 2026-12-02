@@ -257,8 +257,34 @@ export default function SignUp() {
             <Text style={styles.footertext}>Terms & Conditions</Text>
           </View>
         </View>
-        <Pressable style={styles.button}>
-          <Text style={styles.buttontext}>Sign-Up</Text>
+        <Pressable onPress={() => void handleSubmit(onSubmit)}>
+          <View style={styles.button}>
+            <Text style={styles.buttontext}>Sign-Up</Text>
+          </View>
+        </Pressable>
+        <Pressable onPress={() => router.replace("/Sign-In")}>
+          <View style={styles.logintext}>
+            <Text
+              style={{
+                color: "white",
+                fontWeight: "bold",
+                fontFamily: "BigShoulders",
+                fontSize: 14,
+              }}
+            >
+              Already have an account?
+            </Text>
+            <Text
+              style={{
+                color: "red",
+                fontWeight: "bold",
+                fontFamily: "BigShoulders",
+                fontSize: 14,
+              }}
+            >
+              Sign In
+            </Text>
+          </View>
         </Pressable>
       </View>
     </SafeAreaView>
@@ -316,5 +342,11 @@ const styles = StyleSheet.create({
     fontSize: 35,
     color: "black",
     fontFamily: "Bitcount",
+  },
+  logintext: {
+    flexDirection: "row",
+    gap: 5,
+    justifyContent: "center",
+    marginTop: 5,
   },
 });
