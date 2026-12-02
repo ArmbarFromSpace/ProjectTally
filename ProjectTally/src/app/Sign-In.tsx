@@ -41,7 +41,7 @@ export default function SignIn() {
     }
   };
   return (
-    <View>
+    <View style={styles.container}>
       <Header pageTitle="Log In" />
       <View>
         <Controller
@@ -89,7 +89,7 @@ export default function SignIn() {
           />
           <Text style={styles.checkboxtext}>Remember Me</Text>
         </View>
-        <Pressable onPress={() => void handleSubmit(onSubmit)}>
+        <Pressable onPress={() => void handleSubmit(onSubmit)()}>
           <View style={styles.button}>
             <Text style={styles.buttontext}>Log In</Text>
           </View>
@@ -128,6 +128,7 @@ const styles = StyleSheet.create({
     flex: 1,
     width: "100%",
     flexDirection: "column",
+    justifyContent: "space-evenly",
     paddingHorizontal: 12,
     paddingVertical: 16,
   },

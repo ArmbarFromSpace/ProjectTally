@@ -127,7 +127,7 @@ export default function SignUp() {
             />
             {errors.userName && (
               <Text style={{ color: "red", marginLeft: "10%" }}>
-                {errors.userName.message}
+                {errors.userName?.message}
               </Text>
             )}
           </View>
@@ -300,6 +300,7 @@ const styles = StyleSheet.create({
     flex: 1,
     width: "100%",
     flexDirection: "column",
+    justifyContent: "space-evenly",
     paddingHorizontal: 12,
     paddingVertical: 16,
   },

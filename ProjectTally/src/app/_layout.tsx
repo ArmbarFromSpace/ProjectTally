@@ -3,6 +3,7 @@ import { BitcountPropSingle_400Regular } from "@expo-google-fonts/bitcount-prop-
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { UserInformation } from "../context/UserInfoContext";
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
@@ -14,12 +15,14 @@ export default function RootLayout() {
   if (!fontsLoaded) return null;
   return (
     <SafeAreaProvider>
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: "#104D12" },
-        }}
-      />
+      <UserInformation>
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: "#104D12" },
+          }}
+        />
+      </UserInformation>
     </SafeAreaProvider>
   );
 }
