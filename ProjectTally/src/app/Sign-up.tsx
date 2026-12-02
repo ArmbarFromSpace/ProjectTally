@@ -286,7 +286,7 @@ export default function SignUp() {
                 fontSize: 14,
               }}
             >
-              Sign In
+              Log In
             </Text>
           </View>
         </Pressable>
