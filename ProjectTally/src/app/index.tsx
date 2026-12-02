@@ -24,6 +24,12 @@ export default function Index() {
       >
         <Text style={styles.text}>Sign-up</Text>
       </Pressable>
+      <Pressable
+        style={styles.button}
+        onPress={() => router.replace("/Sign-In")}
+      >
+        <Text style={styles.text}>Sign-In</Text>
+      </Pressable>
     </View>
   );
 }

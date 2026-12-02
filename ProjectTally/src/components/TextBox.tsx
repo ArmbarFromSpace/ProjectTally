@@ -1,5 +1,4 @@
 import { StyleSheet, Text, TextInput, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 
 type props = {
   BoxText: string;
@@ -15,25 +14,41 @@ export default function TextBox({
   onChangeText,
 }: props) {
   return (
-    <SafeAreaView>
-      <View>
-        <Text>{BoxText}</Text>
-        <View>
-          <TextInput
-            accessibilityLabel={BoxText}
-            placeholder={`Enter ${PlcaeHolderText}`}
-            value={AccountInformation}
-            onChangeText={onChangeText}
-          />
-        </View>
-      </View>
-    </SafeAreaView>
+    <View style={styles.container}>
+      <Text style={styles.text}>{BoxText}</Text>
+      <TextInput
+        accessibilityLabel={BoxText}
+        placeholder={`Enter ${PlcaeHolderText}`}
+        placeholderTextColor="#000000"
+        underlineColorAndroid="transparent"
+        value={AccountInformation}
+        onChangeText={onChangeText}
+        style={styles.box}
+      />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     width: "100%",
-    marginLeft: "10%",
+    gap: 4,
+  },
+  text: {
+    color: "#FFF6F6",
+    fontSize: 30,
+    fontFamily: "Bitcount",
+    alignSelf: "flex-start",
+  },
+  box: {
+    width: "100%",
+    height: 50,
+    borderRadius: 24,
+    borderWidth: 2,
+    borderColor: "#000000",
+    backgroundColor: "#d9d9d9",
+    color: "#000000",
+    paddingHorizontal: 14,
+    fontFamily: "Bitcount",
   },
 });
