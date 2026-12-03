@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import Footer from "../../components/Footer";
-import Header from "../../components/Header";
+import Footer from "../components/Footer";
+import Header from "../components/Header";
  
 export default function cardCounter() {
   const [count, setCount] = useState(0);
@@ -18,22 +18,22 @@ export default function cardCounter() {
             </View>
             <View style={styles.buttonRow}>
                 
-                    <Pressable 
-                        style={({pressed}) => [styles.countButton, pressed && styles.pressed]}
-                        onPress={() => setCount(count - 1)}
-                    >
-                        <Text style={styles.countButtonValue}>-1</Text>
-                        <Text style={styles.countButtonText}>For Cards</Text>
-                        <Text style={styles.countButtonText}>10, J, Q, K, A</Text>
-                    </Pressable>
+                <Pressable 
+                    style={({pressed}) => [styles.countButton, pressed && styles.pressed]}
+                    onPress={() => setCount(count - 1)}
+                >
+                    <Text style={styles.countButtonValue}>-1</Text>
+                    <Text style={styles.countButtonText}>For Cards</Text>
+                    <Text style={styles.countButtonText}>10, J, Q, K, A</Text>
+                </Pressable>
                 
-                    <Pressable 
-                        style={({pressed}) => [styles.countButton, pressed && styles.pressed]}
-                        onPress={() => setCount(count + 1)}>
-                        <Text style={styles.countButtonValue}>+1</Text>
-                        <Text style={styles.countButtonText}>For Cards</Text>                        
-                        <Text style={styles.countButtonText}>2, 3, 4, 5, 6</Text>                
-                    </Pressable>
+                <Pressable 
+                    style={({pressed}) => [styles.countButton, pressed && styles.pressed]}
+                    onPress={() => setCount(count + 1)}>
+                    <Text style={styles.countButtonValue}>+1</Text>
+                    <Text style={styles.countButtonText}>For Cards</Text>                        
+                    <Text style={styles.countButtonText}>2, 3, 4, 5, 6</Text>                
+                </Pressable>
             </View>
                 <Pressable 
                     style={({pressed}) => [styles.resetButton, pressed && styles.pressed]}
@@ -102,11 +102,6 @@ const styles = StyleSheet.create({
     countButtonText: {
         fontSize: 20,
         fontWeight: "300",
-    },
-    
-    countButtonCards: {
-        fontSize: 36,
-        marginTop: 4,
     },
 
     resetButton: {

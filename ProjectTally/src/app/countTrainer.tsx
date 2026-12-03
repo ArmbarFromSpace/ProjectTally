@@ -1,24 +1,25 @@
+import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import Footer from "../../components/Footer";
-import Header from "../../components/Header";
+import Footer from "../components/Footer";
+import Header from "../components/Header";
  
 export default function countTrainer() {
-let rightCount = 0; 
-let wrongCount = 0; 
-
+const [rightCount, setRightCount] = useState(0);
+const [wrongCount, setWrongCount] = useState(0);
+    
     return (
         <SafeAreaView style={styles.screen}>
             <Header pageTitle="Value Trainer"/>
             <View style={styles.countRow}>
-                <View style={styles.content}>
-                    <Text>{rightCount}</Text>
-                    <Text>Right</Text>
+                <View style={styles.countBox}>
+                    <Text style={styles.countNumber}>{rightCount}</Text>
+                    <Text style={styles.countLabel}>Right</Text>
                 </View>
 
-                <View style={styles.content}>
-                    <Text>{wrongCount}</Text>
-                    <Text>Wrong</Text>
+                <View style={styles.countBox}>
+                    <Text style={styles.countNumber}>{wrongCount}</Text>
+                    <Text style={styles.countLabel}>Wrong</Text>
                 </View>
                 
             </View>
@@ -27,29 +28,29 @@ let wrongCount = 0;
                 
                 <Pressable 
                     style={({pressed}) => [styles.countButton, pressed && styles.pressed]}
-                    onPress={() => rightCount--}
+                    onPress={() => setRightCount(rightCount - 1)}
                 >
-                    <Text>-1</Text>                      
+                    <Text style={styles.countButtonValue}>-1</Text>                      
                 </Pressable>      
                     
                 <Pressable 
                     style={({pressed}) => [styles.countButton, pressed && styles.pressed]}
-                    onPress={() => rightCount++}
+                    onPress={() => setRightCount(rightCount + 1)}
                     >
-                    <Text>0</Text>               
+                    <Text style={styles.countButtonValue}>0</Text>               
                 </Pressable>
 
                 <Pressable 
                     style={({pressed}) => [styles.countButton, pressed && styles.pressed]}
-                    onPress={() => rightCount++}
+                    onPress={() => setRightCount(rightCount + 1)}
                     >
-                    <Text>+1</Text>               
+                    <Text style={styles.countButtonValue}>+1</Text>               
                 </Pressable>
             </View>
             <View>
                 <Pressable
                     style={({pressed}) => [styles.resetButton, pressed && styles.pressed]}
-                    onPress={() => rightCount = 0}
+                    onPress={() => setRightCount(0)}
                 >
                     <Text style={styles.resetText}>Reset Count</Text>                
                 </Pressable>
@@ -60,7 +61,7 @@ let wrongCount = 0;
 }
 
 const styles = StyleSheet.create({
-screen: {
+    screen: {
         flex: 1,
         backgroundColor: "darkgreen",
     },
@@ -72,12 +73,14 @@ screen: {
 
     countRow: {
         flexDirection: "row",
-        justifyContent: "center",
-        marginTop: 20,
+        marginTop: 16,
+        gap: 16,
+        paddingHorizontal: 20,
     },
 
     countBox: {
-        width: "100%",
+        // width: "100%",
+        flex: 1,
         alignItems: "center",
         backgroundColor: "rgba(0, 0, 0, 0.55)",
         borderRadius: 24,
