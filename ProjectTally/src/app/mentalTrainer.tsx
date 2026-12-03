@@ -1,39 +1,67 @@
+import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
+import PlayingCard from "../components/PlayingCard";
+import { Card, cardDeck } from "../constants/cardDeck";
 
 export default function countTrainer() {
   let count = 0;
+  const shuffleDeck = () => {
+    const shuffledDeck = [...cardDeck];
+    for (let i = shuffledDeck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const temp = shuffledDeck[i];
+      shuffledDeck[i] = shuffledDeck[j];
+      shuffledDeck[j] = temp;
+    }
+    return shuffledDeck;
+  };
+  const [deck, setDeck] = useState(shuffleDeck());
+  const [cardNumber, setCardNumber] = useState(0);
+  const [card, setCard] = useState<Card | null>(null);
+  const [runningCount, setRunningCount] = useState(0);
+  const [showCount, setShowCount] = useState(false);
+
+  const dealNextCard = () => {
+    if (cardNumber === deck.length) return;
+    const nextCard = deck[cardNumber];
+    setCard(nextCard);
+    setCardNumber(cardNumber + 1);
+  };
+  const resetTrainer = () => {
+    setDeck(shuffleDeck());
+    setCardNumber(0);
+    setCard(null);
+    setRunningCount(0);
+    setShowCount(false);
+  };
 
   return (
     <SafeAreaView>
       <Header pageTitle="Mental Trainer" />
       <View>
-        <Text>{count}</Text>
-        <Text>Current Count</Text>
-      </View>
-      <View style={{ flexDirection: "row", justifyContent: "center", gap: 30 }}>
-        <View>
-          <Pressable onPress={() => count--}>
-            <Text>-1</Text>
-            <Text>For Cards</Text>
-            <Text>10, J, Q, K, A</Text>
-          </Pressable>
-        </View>
-
-        <Pressable onPress={() => count++}>
+        <Pressable onPress={() => setShowCount(!showCount)}>
           <View>
-            <Text>+1</Text>
-            <Text>For Cards</Text>
-            <Text>2, 3, 4, 5, 6</Text>
+            <Text>{showCount ? `Count: ${runningCount}` : "Show Count"}</Text>
+          </View>
+        </Pressable>
+      </View>
+      <View style={{ alignItems: "center" }}>
+        {card && <PlayingCard card={card} />}
+      </View>
+      <View>
+        <Pressable onPress={dealNextCard}>
+          <View>
+            <Text>Deal Next</Text>
           </View>
         </Pressable>
       </View>
       <View>
-        <Pressable onPress={() => (count = 0)}>
+        <Pressable onPress={resetTrainer}>
           <View>
-            <Text>Reset Count</Text>
+            <Text>Reset Trainer</Text>
           </View>
         </Pressable>
       </View>
