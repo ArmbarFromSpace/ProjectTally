@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { useState } from "react";
+
 import { SafeAreaView } from "react-native-safe-area-context";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
