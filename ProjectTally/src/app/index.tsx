@@ -15,12 +15,6 @@ export default function Index() {
           <Text style={styles.text}>Welcome</Text>
           <Text style={styles.text}>to Tally</Text>
         </View>
-        {/* <Pressable
-          style={styles.button}
-          onPress={() => router.replace("/cardCounter")}
-        >
-          <Text style={styles.text}>Counter</Text>
-        </Pressable> */}
         <Pressable
           style={styles.button}
           onPress={() => router.replace("/Sign-up")}

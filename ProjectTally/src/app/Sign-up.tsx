@@ -72,7 +72,7 @@ export default function SignUp() {
     setRegisterdAccountFirstName(data.firstName);
     setRegisterdAccountLastName(data.lastName);
     saveDateOfBirth(dateOfBirth);
-    router.replace("/");
+    router.replace("/cardCounter");
   };
   const openAndroidDatePicker = () => {
     DateTimePickerAndroid.open({
@@ -184,7 +184,7 @@ export default function SignUp() {
             />
             {errors.email && (
               <Text style={{ color: "red", marginLeft: "10%" }}>
-                {errors.email.message}
+                {errors.phoneNumber?.message}
               </Text>
             )}
           </View>
@@ -203,7 +203,7 @@ export default function SignUp() {
             />
             {errors.dateOfBirth && (
               <Text style={{ color: "red", marginLeft: "10%" }}>
-                {errors.dateOfBirth.message}
+                {errors.email?.message}
               </Text>
             )}
           </View>
