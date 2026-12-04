@@ -53,6 +53,7 @@ export default function SignIn() {
               PlcaeHolderText="Username"
               AccountInformation={value}
               onChangeText={onChange}
+              secureText={false}
             />
           )}
         />
@@ -72,6 +73,7 @@ export default function SignIn() {
               PlcaeHolderText="Password"
               AccountInformation={value}
               onChangeText={onChange}
+              secureText={true}
             />
           )}
         />
