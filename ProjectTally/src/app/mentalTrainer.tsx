@@ -6,37 +6,6 @@ import Header from "../components/Header";
 import PlayingCard from "../components/PlayingCard";
 import { Card, cardDeck } from "../constants/cardDeck";
 
-<<<<<<< HEAD
-export default function countTrainer() {
-  let count = 0;
-  const shuffleDeck = () => {
-    const shuffledDeck = [...cardDeck];
-    for (let i = shuffledDeck.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      const temp = shuffledDeck[i];
-      shuffledDeck[i] = shuffledDeck[j];
-      shuffledDeck[j] = temp;
-    }
-    return shuffledDeck;
-  };
-  const [deck, setDeck] = useState(shuffleDeck());
-  const [cardNumber, setCardNumber] = useState(0);
-  const [card, setCard] = useState<Card | null>(null);
-  const [runningCount, setRunningCount] = useState(0);
-  const [showCount, setShowCount] = useState(false);
-
-  const dealNextCard = () => {
-    if (cardNumber === deck.length) return;
-    const nextCard = deck[cardNumber];
-    setCard(nextCard);
-    setCardNumber(cardNumber + 1);
-  };
-  const resetTrainer = () => {
-    setDeck(shuffleDeck());
-    setCardNumber(0);
-    setCard(null);
-    setRunningCount(0);
-=======
 const shuffleDeck = (): Card[] => {
   const shuffledDeck = [...cardDeck];
   for (let i = shuffledDeck.length - 1; i > 0; i--) {
@@ -75,46 +44,12 @@ export default function MentalTrainer() {
     setCardNumber(1);
     setCard(newDeck[0]);
     setRunningCount(newDeck[0].value);
->>>>>>> main
     setShowCount(false);
   };
 
   return (
     <SafeAreaView style={styles.screen}>
       <Header pageTitle="Mental Trainer" />
-<<<<<<< HEAD
-      <View style={styles.countRow}>
-        <Pressable 
-            style={({pressed}) => [styles.countBox, pressed && styles.pressed]}
-            onPress={() => setShowCount(!showCount)}
-        >
-          <View>
-            <Text>{showCount ? `Count: ${runningCount}` : "Show Count"}</Text>
-          </View>
-        </Pressable>
-      </View>
-      <View style={{ alignItems: "center" }}>
-        {card && <PlayingCard card={card} />}
-      </View>
-      <View style={{flexDirection: "row", justifyContent: "center", gap: 30}}>
-        <Pressable 
-            style={({pressed}) => [styles.countButton, pressed && styles.pressed]}
-            onPress={dealNextCard}
-        >
-          <View>
-            <Text style={styles.countButtonValue}>Deal Next</Text>
-          </View>
-        </Pressable>
-      </View>
-      <View>
-        <Pressable 
-            onPress={resetTrainer}
-            style={({pressed}) => [styles.resetButton, pressed && styles.pressed]}
-        >
-          <View>
-            <Text style={styles.resetText}>Reset Trainer</Text>
-          </View>
-=======
       <View style={styles.content}>
         <Pressable
           accessibilityRole="button"
@@ -159,7 +94,6 @@ export default function MentalTrainer() {
           ]}
         >
           <Text style={styles.resetText}>Reset Trainer</Text>
->>>>>>> main
         </Pressable>
       </View>
       <Footer />
