@@ -18,6 +18,8 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import Header from "../components/Header";
 import { useUser } from "../context/UserInfoContext";
+import * as storage from "../lib/storage";
+import { STORAGE_KEYS } from "../lib/storage";
 import {
   RegistrationForm,
   RegistrationFormInput,
@@ -60,7 +62,11 @@ export default function SignUp() {
     mode: "onBlur",
   });
 
-  const onSubmit = (data: RegistrationForm) => {
+  const onSubmit = async (data: RegistrationForm) => {
+    await storage.set(STORAGE_KEYS.PROFILE, {
+      username: data.userName,
+      password: data.passWord,
+    });
     setEmail(data.email);
     setPhone(data.phoneNumber);
     setRegisterdAccountEmail(data.email);
@@ -68,11 +74,10 @@ export default function SignUp() {
     setRegisterdAccountUserName(data.userName);
     setRegisterdAccountPassword(data.passWord);
     setRegisterdAccountPhone(data.phoneNumber);
-    setRegisterdAccountPhone(data.phoneNumber);
     setRegisterdAccountFirstName(data.firstName);
     setRegisterdAccountLastName(data.lastName);
     saveDateOfBirth(dateOfBirth);
-    router.replace("/");
+    router.replace("/cardCounter");
   };
   const openAndroidDatePicker = () => {
     DateTimePickerAndroid.open({
@@ -90,7 +95,7 @@ export default function SignUp() {
   };
   return (
     <SafeAreaView style={styles.container}>
-      <Header pageTitle="Sign-Up" />
+      <Header pageTitle="Tally" />
       <ScrollView>
         <View style={styles.textInputs}>
           <View>
@@ -103,12 +108,13 @@ export default function SignUp() {
                   PlcaeHolderText="First Name"
                   AccountInformation={value}
                   onChangeText={onChange}
+                  secureText={false}
                 />
               )}
             />
-            {errors.lastName && (
+            {errors.firstName && (
               <Text style={{ color: "red", marginLeft: "10%" }}>
-                {errors.lastName.message}
+                {errors.firstName.message}
               </Text>
             )}
           </View>
@@ -122,12 +128,13 @@ export default function SignUp() {
                   PlcaeHolderText="Last Name"
                   AccountInformation={value}
                   onChangeText={onChange}
+                  secureText={false}
                 />
               )}
             />
-            {errors.userName && (
+            {errors.lastName && (
               <Text style={{ color: "red", marginLeft: "10%" }}>
-                {errors.userName?.message}
+                {errors.lastName.message}
               </Text>
             )}
           </View>
@@ -141,12 +148,13 @@ export default function SignUp() {
                   PlcaeHolderText="Username"
                   AccountInformation={value}
                   onChangeText={onChange}
+                  secureText={false}
                 />
               )}
             />
-            {errors.passWord && (
+            {errors.userName && (
               <Text style={{ color: "red", marginLeft: "10%" }}>
-                {errors.userName?.message}
+                {errors.userName.message}
               </Text>
             )}
           </View>
@@ -160,12 +168,13 @@ export default function SignUp() {
                   PlcaeHolderText="Password"
                   AccountInformation={value}
                   onChangeText={onChange}
+                  secureText={true}
                 />
               )}
             />
-            {errors.phoneNumber && (
+            {errors.passWord && (
               <Text style={{ color: "red", marginLeft: "10%" }}>
-                {errors.phoneNumber.message}
+                {errors.passWord.message}
               </Text>
             )}
           </View>
@@ -179,12 +188,13 @@ export default function SignUp() {
                   PlcaeHolderText="Phone Number"
                   AccountInformation={value}
                   onChangeText={onChange}
+                  secureText={false}
                 />
               )}
             />
-            {errors.email && (
+            {errors.phoneNumber && (
               <Text style={{ color: "red", marginLeft: "10%" }}>
-                {errors.email.message}
+                {errors.phoneNumber.message}
               </Text>
             )}
           </View>
@@ -198,12 +208,13 @@ export default function SignUp() {
                   PlcaeHolderText="Email"
                   AccountInformation={value}
                   onChangeText={onChange}
+                  secureText={false}
                 />
               )}
             />
-            {errors.dateOfBirth && (
+            {errors.email && (
               <Text style={{ color: "red", marginLeft: "10%" }}>
-                {errors.dateOfBirth.message}
+                {errors.email.message}
               </Text>
             )}
           </View>
@@ -237,9 +248,9 @@ export default function SignUp() {
                 />
               )}
             </View>
-            {errors.firstName && (
+            {errors.dateOfBirth && (
               <Text style={{ color: "red", marginLeft: "10%" }}>
-                {errors.dateOfBirth?.message}
+                {errors.dateOfBirth.message}
               </Text>
             )}
           </View>

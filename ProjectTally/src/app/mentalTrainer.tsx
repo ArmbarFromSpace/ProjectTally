@@ -6,6 +6,7 @@ import Header from "../components/Header";
 import PlayingCard from "../components/PlayingCard";
 import { Card, cardDeck } from "../constants/cardDeck";
 
+<<<<<<< HEAD
 export default function countTrainer() {
   let count = 0;
   const shuffleDeck = () => {
@@ -35,12 +36,53 @@ export default function countTrainer() {
     setCardNumber(0);
     setCard(null);
     setRunningCount(0);
+=======
+const shuffleDeck = (): Card[] => {
+  const shuffledDeck = [...cardDeck];
+  for (let i = shuffledDeck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const temp = shuffledDeck[i];
+    shuffledDeck[i] = shuffledDeck[j];
+    shuffledDeck[j] = temp;
+  }
+  return shuffledDeck;
+};
+
+export default function MentalTrainer() {
+  const [deck, setDeck] = useState<Card[]>(shuffleDeck);
+  const [cardNumber, setCardNumber] = useState(1);
+  const [card, setCard] = useState<Card>(() => deck[0]);
+  const [runningCount, setRunningCount] = useState(() => deck[0].value);
+  const [showCount, setShowCount] = useState(false);
+
+  const dealNextCard = () => {
+    let currentDeck = deck;
+    let position = cardNumber;
+    if (position >= currentDeck.length) {
+      currentDeck = shuffleDeck();
+      position = 0;
+      setDeck(currentDeck);
+    }
+    const nextCard = currentDeck[position];
+    setCard(nextCard);
+    setCardNumber(position + 1);
+    setRunningCount((count) => count + nextCard.value);
+  };
+
+  const resetTrainer = () => {
+    const newDeck = shuffleDeck();
+    setDeck(newDeck);
+    setCardNumber(1);
+    setCard(newDeck[0]);
+    setRunningCount(newDeck[0].value);
+>>>>>>> main
     setShowCount(false);
   };
 
   return (
     <SafeAreaView style={styles.screen}>
       <Header pageTitle="Mental Trainer" />
+<<<<<<< HEAD
       <View style={styles.countRow}>
         <Pressable 
             style={({pressed}) => [styles.countBox, pressed && styles.pressed]}
@@ -72,6 +114,52 @@ export default function countTrainer() {
           <View>
             <Text style={styles.resetText}>Reset Trainer</Text>
           </View>
+=======
+      <View style={styles.content}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={
+            showCount ? `Count is ${runningCount}. Tap to hide.` : "Show count"
+          }
+          onPress={() => setShowCount((shown) => !shown)}
+          style={({ pressed }) => [
+            styles.showCountBox,
+            pressed && styles.pressed,
+          ]}
+        >
+          {showCount ? (
+            <>
+              <Text style={styles.showCountText}>Count: {runningCount}</Text>
+              <Text style={styles.hintText}>Tap to hide</Text>
+            </>
+          ) : (
+            <Text style={styles.showCountText}>Show Count</Text>
+          )}
+        </Pressable>
+
+        <PlayingCard card={card} />
+
+        <Pressable
+          accessibilityRole="button"
+          onPress={dealNextCard}
+          style={({ pressed }) => [
+            styles.dealButton,
+            pressed && styles.pressed,
+          ]}
+        >
+          <Text style={styles.dealText}>Deal Next</Text>
+        </Pressable>
+
+        <Pressable
+          accessibilityRole="button"
+          onPress={resetTrainer}
+          style={({ pressed }) => [
+            styles.resetButton,
+            pressed && styles.pressed,
+          ]}
+        >
+          <Text style={styles.resetText}>Reset Trainer</Text>
+>>>>>>> main
         </Pressable>
       </View>
       <Footer />
@@ -81,72 +169,65 @@ export default function countTrainer() {
 
 const styles = StyleSheet.create({
   screen: {
-        flex: 1,
-        backgroundColor: "darkgreen",
-    },
-
-    countRow: {
-        flexDirection: "row",
-        marginTop: 16,
-        gap: 16,
-        paddingHorizontal: 20,
-        marginBottom: 16,
-    },
-
-    countBox: {
-        flex: 1,
-        alignItems: "center",
-        backgroundColor: "rgba(0, 0, 0, 0.55)",
-        borderRadius: 24,
-        paddingVertical: 32,
-        marginTop: 24,
-    },
-
-    countNumber: {
-        fontSize: 48,
-        color: "gold",
-        fontWeight: "400",
-    },
-    
-    countLabel: {
-        fontSize: 36,
-        color: "gold",
-        fontWeight: "500",
-    },
-
-    countButton: {
-        flex: 1,
-        backgroundColor: "lightgrey",
-        borderRadius: 16,
-        paddingVertical: 16,
-        paddingHorizontal: 28,
-        alignItems: "center",
-        alignSelf: "center",
-        marginHorizontal: 20,
-    },
-
-    countButtonValue: {
-        fontSize: 30,
-        fontWeight: "300",
-    },
-
-    resetButton: {
-        backgroundColor: "darkred",
-        borderRadius: 16,
-        paddingVertical: 16,
-        paddingHorizontal: 28,
-        marginVertical: 24  ,
-        width: 200,
-        alignItems: "center",
-        alignSelf: "center",
-    },
-    
-    resetText: {
-        color: "white",
-        fontSize: 18,
-    },
-
-    pressed: {
-        opacity: 0.75,
-    },
+    flex: 1,
+    alignItems: "center",
+    paddingHorizontal: 20,
+    paddingTop: 10,
+    paddingBottom: 10,
+    backgroundColor: "#235014",
+  },
+  content: {
+    flex: 1,
+    width: "100%",
+    alignItems: "center",
+    justifyContent: "space-evenly",
+  },
+  resetButton: {
+    width: "46%",
+    height: 55,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 14,
+    backgroundColor: "#990000",
+  },
+  resetText: {
+    fontFamily: "BigShoulders",
+    fontSize: 21,
+    color: "#ffffff",
+  },
+  pressed: {
+    transform: [{ scale: 0.95 }],
+  },
+  showCountBox: {
+    width: "100%",
+    height: 88,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 20,
+    backgroundColor: "#1f3320",
+  },
+  showCountText: {
+    fontFamily: "BigShoulders",
+    fontSize: 34,
+    color: "#f5c400",
+  },
+  hintText: {
+    fontFamily: "BigShoulders",
+    fontSize: 16,
+    color: "#f5c400",
+    opacity: 0.8,
+  },
+  dealButton: {
+    width: "46%",
+    height: 56,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 14,
+    backgroundColor: "#d9d9d9",
+  },
+  dealText: {
+    fontFamily: "BigShoulders",
+    fontSize: 22,
+    color: "#000000",
+  },
 });

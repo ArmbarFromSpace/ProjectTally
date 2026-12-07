@@ -1,38 +1,62 @@
 import { Image, StyleSheet, Text, View } from "react-native";
 
 type Props = {
-  // Props for the Header component
   pageTitle: string;
 };
-// Header component definition which accepts a title prop and displays our logo
 export default function Header({ pageTitle }: Props) {
+  const titleLines = pageTitle.split(" ").join("\n");
+
   return (
-    <View
-      style={{
-        flexDirection: "row",
-        justifyContent: "space-between",
-        alignItems: "center",
-        padding: 10,
-      }}
-    >
-      <View>
-        <Image source={require("@/assets/HeaderImages/Cards.png")} />
+    <View style={styles.header}>
+      <View style={styles.side}>
+        <Image
+          source={require("@/assets/HeaderImages/Cards.png")}
+          style={styles.cards}
+        />
       </View>
-      <View>
-        <Text style={styles.headertext}>{pageTitle}</Text>
-      </View>
-      <View>
-        <Image source={require("@/assets/HeaderImages/Chips.png")} />
+      <Text style={styles.headertext} accessibilityRole="header">
+        {titleLines}
+      </Text>
+      <View style={[styles.side, styles.rightSide]}>
+        <Image
+          source={require("@/assets/HeaderImages/Chips.png")}
+          style={styles.chips}
+        />
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    width: "100%",
+    height: 104,
+  },
+  side: {
+    width: 105,
+    alignItems: "flex-start",
+  },
+  rightSide: {
+    alignItems: "flex-end",
+  },
   headertext: {
+    flex: 1,
+    textAlign: "center",
     fontFamily: "BigShoulders",
-    fontSize: 50,
-    fontWeight: "bold",
-    color: "#E4D71B",
+    fontSize: 40,
+    lineHeight: 52,
+    color: "#f5c400",
+  },
+  cards: {
+    width: 117,
+    height: 102,
+    marginLeft: -12,
+  },
+  chips: {
+    width: 86,
+    height: 74,
+    marginRight: -6,
   },
 });

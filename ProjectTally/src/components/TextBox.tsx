@@ -5,6 +5,7 @@ type props = {
   PlcaeHolderText: string;
   AccountInformation: string;
   onChangeText?: (text: string) => void;
+  secureText: boolean;
 };
 
 export default function TextBox({
@@ -12,6 +13,7 @@ export default function TextBox({
   PlcaeHolderText,
   AccountInformation,
   onChangeText,
+  secureText,
 }: props) {
   return (
     <View style={styles.container}>
@@ -23,6 +25,7 @@ export default function TextBox({
         underlineColorAndroid="transparent"
         value={AccountInformation}
         onChangeText={onChangeText}
+        secureTextEntry={secureText}
         style={styles.box}
       />
     </View>
