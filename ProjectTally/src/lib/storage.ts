@@ -9,11 +9,9 @@ export const set = async (username: string, value: unknown): Promise<void> => {
 };
 
 export const get = async <T>(userName: string): Promise<T | null> => {
-  const userPassWord = await AsyncStorage.getItem(userName);
-  if (userPassWord === null) return null;
-  return JSON.parse(userName) as T;
-};
-
-export const remove = async (userName: string): Promise<void> => {
-  await AsyncStorage.removeItem(userName);
+  const value = await AsyncStorage.getItem(userName);
+  if (value === null) {
+    return null;
+  }
+  return JSON.parse(value) as T;
 };
