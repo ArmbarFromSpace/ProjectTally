@@ -72,7 +72,7 @@ export default function SignUp() {
     setRegisterdAccountFirstName(data.firstName);
     setRegisterdAccountLastName(data.lastName);
     saveDateOfBirth(dateOfBirth);
-    router.replace("/");
+    router.replace("/Sign-In");
   };
   const openAndroidDatePicker = () => {
     DateTimePickerAndroid.open({
