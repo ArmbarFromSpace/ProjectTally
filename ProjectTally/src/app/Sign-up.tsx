@@ -89,7 +89,7 @@ export default function SignUp() {
   };
   return (
     <SafeAreaView style={styles.container}>
-      <Header pageTitle="Sign-Up" />
+      <Header pageTitle="Tally" />
       <ScrollView>
         <View style={styles.textInputs}>
           <View>

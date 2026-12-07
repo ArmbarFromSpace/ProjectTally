@@ -42,7 +42,7 @@ export default function SignIn() {
   };
   return (
     <View style={styles.container}>
-      <Header pageTitle="Log In" />
+      <Header pageTitle="Tally" />
       <View>
         <Controller
           control={control}
