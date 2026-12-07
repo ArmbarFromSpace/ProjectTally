@@ -19,7 +19,7 @@ export default function Index() {
           style={styles.button}
           onPress={() => router.replace("/cardCounter")}
         >
-          <Text style={styles.buttontext}>Use with out account</Text>
+          <Text style={styles.buttontext}>Use without account</Text>
         </Pressable>
         <Pressable
           style={styles.button}
